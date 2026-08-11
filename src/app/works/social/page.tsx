@@ -68,6 +68,7 @@ export default function SocialPage() {
           </div>
           <div className="max-w-xl mx-auto">
             <Carousel
+              linear
               images={[
                 { src: "/images/social/ai-carousel-1.png", alt: "לפעמים גם AI מפספס – שקופית 1" },
                 { src: "/images/social/ai-carousel-2.png", alt: "לפעמים גם AI מפספס – שקופית 2" },
