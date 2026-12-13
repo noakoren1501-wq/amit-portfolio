@@ -23,7 +23,7 @@ export default function FadeIn({ children, className = "", delay = 0 }: FadeInPr
           observer.disconnect();
         }
       },
-      { threshold: 0, rootMargin: "0px 0px 60px 0px" }
+      { threshold: 0, rootMargin: "0px 0px 400px 0px" }
     );
 
     observer.observe(el);
