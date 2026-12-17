@@ -1,7 +1,31 @@
 import Link from "next/link";
 import Image from "next/image";
 import FadeIn from "@/components/FadeIn";
-import PageHeader from "@/components/PageHeader";
+
+const ACCENT = "#D7B94B";
+const F = "var(--font-heebo)";
+
+const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E")`;
+const NR = "no-repeat";
+const BG: React.CSSProperties = {
+  backgroundColor: "#161410",
+  backgroundImage: [
+    GRAIN,
+    `radial-gradient(ellipse 820px 320px at 93% 1%,  rgba(215,185,75,0.20) 0%, rgba(195,160,55,0.08) 45%, transparent 70%)`,
+    `radial-gradient(ellipse 480px 420px at 82% 7%,  rgba(200,160,55,0.11) 0%, transparent 55%)`,
+    `radial-gradient(ellipse 300px 220px at 3%  9%,  rgba(215,185,75,0.09) 0%, transparent 60%)`,
+    `radial-gradient(ellipse 880px 130px at 68% 26%, rgba(195,160,50,0.09) 0%, transparent 68%)`,
+    `radial-gradient(ellipse 340px 500px at 100% 34%,rgba(210,180,65,0.12) 0%, transparent 65%)`,
+    `radial-gradient(ellipse 440px 580px at 1%  52%, rgba(200,158,52,0.11) 0%, transparent 60%)`,
+    `radial-gradient(ellipse 560px 260px at 76% 58%, rgba(215,185,75,0.08) 0%, transparent 62%)`,
+    `radial-gradient(ellipse 650px 180px at 48% 64%, rgba(195,155,48,0.07) 0%, transparent 65%)`,
+    `radial-gradient(ellipse 460px 380px at 87% 88%, rgba(215,185,75,0.14) 0%, rgba(185,145,45,0.06) 50%, transparent 70%)`,
+    `radial-gradient(ellipse 270px 210px at 12% 91%, rgba(200,160,55,0.09) 0%, transparent 55%)`,
+    `linear-gradient(160deg, #1E1B14 0%, #161410 25%, #100F0D 60%, #141210 100%)`,
+  ].join(", "),
+  backgroundRepeat: `repeat, ${Array(11).fill(NR).join(", ")}`,
+  backgroundSize:   `300px 300px, ${Array(11).fill("cover").join(", ")}`,
+};
 
 function WorkCard({
   href,
@@ -57,8 +81,18 @@ function WorkCard({
 
 export default function WorksPage() {
   return (
+    <div style={BG}>
     <div className="max-w-[1280px] mx-auto px-6 md:px-12 pb-24">
-      <PageHeader label="" headline="העבודות שלי." />
+      <div className="pt-20 pb-12">
+        <FadeIn>
+          <h1
+            className="font-bold leading-tight"
+            style={{ fontSize: "clamp(3rem, 7vw, 6rem)", color: ACCENT, fontFamily: F }}
+          >
+            העבודות שלי.
+          </h1>
+        </FadeIn>
+      </div>
 
       <div className="flex flex-col gap-4 md:gap-5">
 
@@ -175,6 +209,7 @@ export default function WorksPage() {
         </FadeIn>
 
       </div>
+    </div>
     </div>
   );
 }

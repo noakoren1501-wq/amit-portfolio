@@ -6,7 +6,7 @@ import styles from "./dark.module.css";
 const F = "var(--font-heebo)";
 const ACCENT = "#D7B94B";
 const TEXT = "#EDE9E3";
-const MUTED = "rgba(237,233,227,0.52)";
+const MUTED = "#EDE9E3";
 const DIM   = "rgba(237,233,227,0.20)";
 
 const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E")`;
@@ -64,7 +64,7 @@ export default function PrintPage() {
           <FadeIn delay={80}>
             <h1
               className="font-black leading-[1.0] tracking-tight mt-5"
-              style={{ fontSize: "clamp(5rem, 11vw, 10rem)", color: TEXT, fontFamily: F }}
+              style={{ fontSize: "clamp(5rem, 11vw, 10rem)", color: ACCENT, fontFamily: F }}
             >
               מודעות.
             </h1>
@@ -86,7 +86,7 @@ export default function PrintPage() {
             {/* Mobile */}
             <div className="md:hidden mb-8">
               <span className="block text-[11px] tracking-[0.35em] uppercase font-bold mb-4" style={{ color: ACCENT, fontFamily: F }}>01</span>
-              <h2 className="font-black" style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: TEXT, fontFamily: F, lineHeight: 1.1 }}>
+              <h2 className="font-black" style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: ACCENT, fontFamily: F, lineHeight: 1.1 }}>
                 שוקו בשקית
               </h2>
               <p className="mt-4 text-lg leading-[1.75]" style={{ color: MUTED, fontFamily: F }}>
@@ -98,7 +98,7 @@ export default function PrintPage() {
             <div className="flex flex-col md:flex-row md:gap-14 md:items-center">
               <div className="hidden md:flex md:flex-col md:w-[38%] md:justify-center md:pe-4">
                 <span className="block text-[11px] tracking-[0.35em] uppercase font-bold mb-6" style={{ color: ACCENT, fontFamily: F }}>01</span>
-                <h2 className="font-black" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: TEXT, fontFamily: F, lineHeight: 1.08 }}>
+                <h2 className="font-black" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: ACCENT, fontFamily: F, lineHeight: 1.08 }}>
                   שוקו בשקית
                 </h2>
                 <p className="mt-6 text-lg leading-[1.8]" style={{ color: MUTED, fontFamily: F, maxWidth: "26ch" }}>
@@ -122,7 +122,7 @@ export default function PrintPage() {
             {/* Mobile */}
             <div className="md:hidden mb-8">
               <span className="block text-[11px] tracking-[0.35em] uppercase font-bold mb-4" style={{ color: ACCENT, fontFamily: F }}>02</span>
-              <h2 className="font-black" style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: TEXT, fontFamily: F, lineHeight: 1.1 }}>
+              <h2 className="font-black" style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: ACCENT, fontFamily: F, lineHeight: 1.1 }}>
                 מסיר כתמים
               </h2>
               <p className="mt-4 text-lg leading-[1.75]" style={{ color: MUTED, fontFamily: F }}>
@@ -140,7 +140,7 @@ export default function PrintPage() {
               </div>
               <div className="md:w-[38%] md:ps-4">
                 <span className="block text-[11px] tracking-[0.35em] uppercase font-bold mb-6" style={{ color: ACCENT, fontFamily: F }}>02</span>
-                <h2 className="font-black" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: TEXT, fontFamily: F, lineHeight: 1.08 }}>
+                <h2 className="font-black" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: ACCENT, fontFamily: F, lineHeight: 1.08 }}>
                   מסיר כתמים
                 </h2>
                 <p className="mt-6 text-lg leading-[1.8]" style={{ color: MUTED, fontFamily: F, maxWidth: "26ch" }}>
@@ -161,7 +161,7 @@ export default function PrintPage() {
             {/* Mobile */}
             <div className="md:hidden mb-8">
               <span className="block text-[11px] tracking-[0.35em] uppercase font-bold mb-4" style={{ color: ACCENT, fontFamily: F }}>03</span>
-              <h2 className="font-black" style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: TEXT, fontFamily: F, lineHeight: 1.1 }}>
+              <h2 className="font-black" style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: ACCENT, fontFamily: F, lineHeight: 1.1 }}>
                 שמפו 2 ב־1
               </h2>
               <p className="mt-4 text-lg leading-[1.75]" style={{ color: MUTED, fontFamily: F }}>
@@ -173,7 +173,7 @@ export default function PrintPage() {
             <div className="flex flex-col md:flex-row md:gap-14 md:items-center">
               <div className="hidden md:flex md:flex-col md:w-[38%] md:justify-center md:pe-4">
                 <span className="block text-[11px] tracking-[0.35em] uppercase font-bold mb-6" style={{ color: ACCENT, fontFamily: F }}>03</span>
-                <h2 className="font-black" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: TEXT, fontFamily: F, lineHeight: 1.08 }}>
+                <h2 className="font-black" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: ACCENT, fontFamily: F, lineHeight: 1.08 }}>
                   שמפו 2 ב־1
                 </h2>
                 <p className="mt-6 text-lg leading-[1.8]" style={{ color: MUTED, fontFamily: F, maxWidth: "26ch" }}>

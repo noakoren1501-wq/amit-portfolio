@@ -7,7 +7,7 @@ import styles from "./dark.module.css";
 const F = "var(--font-heebo)";
 const ACCENT = "#D7B94B";
 const TEXT = "#EDE9E3";
-const MUTED = "rgba(237,233,227,0.52)";
+const MUTED = "#EDE9E3";
 const DIM   = "rgba(237,233,227,0.20)";
 
 const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E")`;
@@ -59,7 +59,7 @@ export default function SocialPage() {
           <FadeIn delay={80}>
             <h1
               className="font-black leading-[1.0] tracking-tight mt-5"
-              style={{ fontSize: "clamp(5rem, 11vw, 10rem)", color: TEXT, fontFamily: F }}
+              style={{ fontSize: "clamp(5rem, 11vw, 10rem)", color: ACCENT, fontFamily: F }}
             >
               סושיאל.
             </h1>
@@ -82,7 +82,7 @@ export default function SocialPage() {
             {/* Mobile */}
             <div className="md:hidden mb-8">
               <span className="block text-[11px] tracking-[0.35em] uppercase font-bold mb-4" style={{ color: ACCENT, fontFamily: F }}>01</span>
-              <h2 className="font-black" style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: TEXT, fontFamily: F, lineHeight: 1.1 }}>
+              <h2 className="font-black" style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: ACCENT, fontFamily: F, lineHeight: 1.1 }}>
                 פוסט לעמותת &quot;קול החתולים&quot;
               </h2>
               <p className="mt-4 text-lg leading-[1.75]" style={{ color: MUTED, fontFamily: F }}>
@@ -104,7 +104,7 @@ export default function SocialPage() {
             <div className="hidden md:flex md:flex-row md:gap-16 md:items-center">
               <div className="md:w-[42%] md:pe-4">
                 <span className="block text-[11px] tracking-[0.35em] uppercase font-bold mb-6" style={{ color: ACCENT, fontFamily: F }}>01</span>
-                <h2 className="font-black" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: TEXT, fontFamily: F, lineHeight: 1.08 }}>
+                <h2 className="font-black" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: ACCENT, fontFamily: F, lineHeight: 1.08 }}>
                   פוסט לעמותת &quot;קול החתולים&quot;
                 </h2>
                 <p className="mt-6 text-lg leading-[1.8]" style={{ color: MUTED, fontFamily: F, maxWidth: "26ch" }}>
@@ -134,18 +134,34 @@ export default function SocialPage() {
         <FadeIn>
           <div className="py-24 md:py-28">
 
-            <div className="mb-12 md:mb-14">
-              <span className="block text-[11px] tracking-[0.35em] uppercase font-bold mb-5" style={{ color: ACCENT, fontFamily: F }}>02</span>
-              <h2 className="font-black" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: TEXT, fontFamily: F, lineHeight: 1.08 }}>
+            {/* Mobile */}
+            <div className="md:hidden mb-8">
+              <span className="block text-[11px] tracking-[0.35em] uppercase font-bold mb-4" style={{ color: ACCENT, fontFamily: F }}>02</span>
+              <h2 className="font-black" style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: ACCENT, fontFamily: F, lineHeight: 1.1 }}>
                 לפעמים גם AI מפספס
               </h2>
-              <p className="mt-5 text-lg leading-[1.8]" style={{ color: MUTED, fontFamily: F, maxWidth: "44ch" }}>
+              <p className="mt-4 text-lg leading-[1.75]" style={{ color: MUTED, fontFamily: F }}>
                 קרוסלת סושיאל שממחישה בהומור שגם בינה מלאכותית לא תמיד מבינה למה באמת התכוונו.
               </p>
             </div>
-
-            <div className={`w-full md:w-[92%] ${styles.carousel}`}>
+            <div className={`md:hidden ${styles.carousel}`}>
               <Carousel linear images={aiImages} />
+            </div>
+
+            {/* Desktop RTL — carousel first (visual right), text second (visual left) */}
+            <div className="hidden md:flex md:flex-row md:gap-14 md:items-center">
+              <div className={`md:w-[62%] ${styles.carousel}`}>
+                <Carousel linear images={aiImages} />
+              </div>
+              <div className="md:w-[38%] md:ps-4">
+                <span className="block text-[11px] tracking-[0.35em] uppercase font-bold mb-6" style={{ color: ACCENT, fontFamily: F }}>02</span>
+                <h2 className="font-black" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: ACCENT, fontFamily: F, lineHeight: 1.08 }}>
+                  לפעמים גם AI מפספס
+                </h2>
+                <p className="mt-6 text-lg leading-[1.8]" style={{ color: MUTED, fontFamily: F, maxWidth: "26ch" }}>
+                  קרוסלת סושיאל שממחישה בהומור שגם בינה מלאכותית לא תמיד מבינה למה באמת התכוונו.
+                </p>
+              </div>
             </div>
 
           </div>

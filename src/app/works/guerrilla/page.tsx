@@ -7,7 +7,7 @@ import styles from "./dark.module.css";
 const F = "var(--font-heebo)";
 const ACCENT = "#D7B94B";           // existing brand gold
 const TEXT = "#EDE9E3";             // warm near-white
-const MUTED = "rgba(237,233,227,0.52)";
+const MUTED = "#EDE9E3";
 const DIM   = "rgba(237,233,227,0.20)";
 
 // Layered background: grain + organic warm-yellow pigment spread + charcoal base
@@ -71,7 +71,7 @@ export default function GuerrillaPage() {
           <FadeIn delay={80}>
             <h1
               className="font-black leading-[1.0] tracking-tight mt-5"
-              style={{ fontSize: "clamp(5rem, 11vw, 10rem)", color: TEXT, fontFamily: F }}
+              style={{ fontSize: "clamp(5rem, 11vw, 10rem)", color: ACCENT, fontFamily: F }}
             >
               גרילה.
             </h1>
@@ -103,7 +103,7 @@ export default function GuerrillaPage() {
               </span>
               <h2
                 className="font-black"
-                style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: TEXT, fontFamily: F, lineHeight: 1.1 }}
+                style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: ACCENT, fontFamily: F, lineHeight: 1.1 }}
               >
                 פנגו
               </h2>
@@ -126,7 +126,7 @@ export default function GuerrillaPage() {
                 </span>
                 <h2
                   className="font-black"
-                  style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: TEXT, fontFamily: F, lineHeight: 1.08 }}
+                  style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: ACCENT, fontFamily: F, lineHeight: 1.08 }}
                 >
                   פנגו
                 </h2>
@@ -167,7 +167,7 @@ export default function GuerrillaPage() {
               </span>
               <h2
                 className="font-black"
-                style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: TEXT, fontFamily: F, lineHeight: 1.1 }}
+                style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: ACCENT, fontFamily: F, lineHeight: 1.1 }}
               >
                 הלפרין
               </h2>
@@ -210,7 +210,7 @@ export default function GuerrillaPage() {
                 </span>
                 <h2
                   className="font-black"
-                  style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: TEXT, fontFamily: F, lineHeight: 1.08 }}
+                  style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: ACCENT, fontFamily: F, lineHeight: 1.08 }}
                 >
                   הלפרין
                 </h2>
@@ -242,7 +242,7 @@ export default function GuerrillaPage() {
               </span>
               <h2
                 className="font-black"
-                style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: TEXT, fontFamily: F, lineHeight: 1.1 }}
+                style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: ACCENT, fontFamily: F, lineHeight: 1.1 }}
               >
                 Tinder
               </h2>
@@ -265,7 +265,7 @@ export default function GuerrillaPage() {
                 </span>
                 <h2
                   className="font-black"
-                  style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: TEXT, fontFamily: F, lineHeight: 1.08 }}
+                  style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: ACCENT, fontFamily: F, lineHeight: 1.08 }}
                 >
                   Tinder
                 </h2>
