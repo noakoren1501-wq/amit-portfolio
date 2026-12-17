@@ -148,7 +148,7 @@ export default function WorksPage() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(to right, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.45) 40%, transparent 80%)",
+                    "linear-gradient(to left, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 35%, rgba(0,0,0,0.1) 65%, transparent 90%)",
                 }}
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500" />
