@@ -143,17 +143,17 @@ export default function WorksPage() {
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 sizes="(max-width: 768px) 100vw, 1280px"
               />
-              {/* Gradient from start (right in RTL) where text lives */}
+              {/* Gradient darkens the visual-right side where text lives */}
               <div
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(to left, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.45) 40%, transparent 80%)",
+                    "linear-gradient(to right, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.45) 40%, transparent 80%)",
                 }}
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500" />
-              {/* Text — RTL-start aligned (right side) */}
-              <div className="absolute inset-0 flex flex-col justify-end items-end text-end p-6 md:p-10">
+              {/* Text — visual right (logical start in RTL) */}
+              <div className="absolute inset-0 flex flex-col justify-end items-start text-start p-6 md:p-10">
                 <span
                   className="text-[9px] md:text-[10px] tracking-[0.28em] uppercase font-semibold mb-2 md:mb-3"
                   style={{ color: "#D7B94B" }}
