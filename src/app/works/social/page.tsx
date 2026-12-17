@@ -1,7 +1,37 @@
+import Link from "next/link";
 import FadeIn from "@/components/FadeIn";
 import Carousel from "@/components/Carousel";
 import ClickableImage from "@/components/ClickableImage";
-import BackButton from "@/components/BackButton";
+import styles from "./dark.module.css";
+
+const F = "var(--font-heebo)";
+const ACCENT = "#D7B94B";
+const TEXT = "#EDE9E3";
+const MUTED = "rgba(237,233,227,0.52)";
+const DIM   = "rgba(237,233,227,0.20)";
+
+const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E")`;
+
+const NR = "no-repeat";
+const BG: React.CSSProperties = {
+  backgroundColor: "#161410",
+  backgroundImage: [
+    GRAIN,
+    `radial-gradient(ellipse 820px 320px at 93% 1%,  rgba(215,185,75,0.20) 0%, rgba(195,160,55,0.08) 45%, transparent 70%)`,
+    `radial-gradient(ellipse 480px 420px at 82% 7%,  rgba(200,160,55,0.11) 0%, transparent 55%)`,
+    `radial-gradient(ellipse 300px 220px at 3%  9%,  rgba(215,185,75,0.09) 0%, transparent 60%)`,
+    `radial-gradient(ellipse 880px 130px at 68% 26%, rgba(195,160,50,0.09) 0%, transparent 68%)`,
+    `radial-gradient(ellipse 340px 500px at 100% 34%,rgba(210,180,65,0.12) 0%, transparent 65%)`,
+    `radial-gradient(ellipse 440px 580px at 1%  52%, rgba(200,158,52,0.11) 0%, transparent 60%)`,
+    `radial-gradient(ellipse 560px 260px at 76% 58%, rgba(215,185,75,0.08) 0%, transparent 62%)`,
+    `radial-gradient(ellipse 650px 180px at 48% 64%, rgba(195,155,48,0.07) 0%, transparent 65%)`,
+    `radial-gradient(ellipse 460px 380px at 87% 88%, rgba(215,185,75,0.14) 0%, rgba(185,145,45,0.06) 50%, transparent 70%)`,
+    `radial-gradient(ellipse 270px 210px at 12% 91%, rgba(200,160,55,0.09) 0%, transparent 55%)`,
+    `linear-gradient(160deg, #1E1B14 0%, #161410 25%, #100F0D 60%, #141210 100%)`,
+  ].join(", "),
+  backgroundRepeat: `repeat, ${Array(11).fill(NR).join(", ")}`,
+  backgroundSize:   `300px 300px, ${Array(11).fill("cover").join(", ")}`,
+};
 
 const aiImages = [
   { src: "/images/social/ai-carousel-1.png", alt: "לפעמים גם AI מפספס – שקופית 1" },
@@ -16,171 +46,126 @@ const aiImages = [
 
 export default function SocialPage() {
   return (
-    <div className="max-w-[1280px] mx-auto px-6 md:px-16 pb-32">
+    <div style={BG}>
+      <div className="max-w-[1280px] mx-auto px-6 md:px-16 pb-40">
 
-      {/* ── HEADER ── */}
-      <div className="pt-20 pb-16 border-b border-[#E6E6E4]">
-        <FadeIn>
-          <span
-            className="text-xs tracking-[0.22em] uppercase font-semibold"
-            style={{ color: "#D7B94B" }}
-          >
-            עבודות / סושיאל
-          </span>
-        </FadeIn>
-        <FadeIn delay={80}>
-          <h1
-            className="font-black leading-[1.04] tracking-tight mt-3"
-            style={{
-              fontSize: "clamp(4rem, 9vw, 8rem)",
-              color: "#1A1A1A",
-              fontFamily: "var(--font-heebo)",
-            }}
-          >
-            סושיאל.
-          </h1>
-        </FadeIn>
-        <FadeIn delay={160}>
-          <p
-            className="mt-5 text-xs tracking-[0.28em] uppercase font-semibold"
-            style={{ color: "rgba(26,26,26,0.35)", fontFamily: "var(--font-heebo)" }}
-          >
-            2 פרויקטים
-          </p>
-        </FadeIn>
-      </div>
-
-      {/* ══════════════════════════════════════════════
-          PROJECT 1 — קול החתולים
-          Desktop RTL: text (50%) visual-right | image (50%) visual-left
-          Mobile: index → title → desc → image
-          ══════════════════════════════════════════════ */}
-      <FadeIn>
-        <div className="py-20 border-b border-[#E6E6E4]">
-
-          {/* Mobile header */}
-          <div className="md:hidden mb-7">
-            <span
-              className="block text-xs tracking-[0.3em] uppercase font-semibold mb-5"
-              style={{ color: "rgba(26,26,26,0.25)", fontFamily: "var(--font-heebo)" }}
-            >
-              01
+        {/* ── HEADER ── */}
+        <div className="pt-20 pb-20 border-b border-white/[0.07]">
+          <FadeIn>
+            <span className="text-[11px] tracking-[0.35em] uppercase font-semibold" style={{ color: ACCENT, fontFamily: F }}>
+              עבודות / סושיאל
             </span>
-            <h2
-              className="font-black text-[#1A1A1A]"
-              style={{ fontSize: "clamp(1.8rem, 5vw, 2.4rem)", fontFamily: "var(--font-heebo)", lineHeight: 1.1 }}
+          </FadeIn>
+          <FadeIn delay={80}>
+            <h1
+              className="font-black leading-[1.0] tracking-tight mt-5"
+              style={{ fontSize: "clamp(5rem, 11vw, 10rem)", color: TEXT, fontFamily: F }}
             >
-              פוסט לעמותת &quot;קול החתולים&quot;
-            </h2>
-            <p
-              className="mt-3 text-base leading-relaxed"
-              style={{ color: "rgba(26,26,26,0.55)", fontFamily: "var(--font-heebo)" }}
-            >
-              פוסט שמעודד לסרס ולעקר חתולים עד גיל חמישה חודשים — כדי &quot;להאריך להם את התוקף&quot;.
+              סושיאל.
+            </h1>
+          </FadeIn>
+          <FadeIn delay={160}>
+            <p className="mt-6 text-[11px] tracking-[0.35em] uppercase font-semibold" style={{ color: DIM, fontFamily: F }}>
+              2 פרויקטים
             </p>
-          </div>
-          <div className="md:hidden">
-            <ClickableImage
-              src="/images/social/cat-voice-cover.jpg"
-              alt="יש להם מה להגיד – קול החתולים"
-              width={900}
-              height={1200}
-              sizes="(max-width: 768px) 100vw, 576px"
-              className="w-full h-auto object-contain max-h-[80vh]"
-            />
-          </div>
+          </FadeIn>
+        </div>
 
-          {/* Desktop: RTL flex — text first (visual right), image second (visual left) */}
-          <div className="hidden md:flex md:flex-row md:gap-16 md:items-center">
+        {/* ══════════════════════════════════════════════
+            PROJECT 1 — קול החתולים
+            Pattern A: text visual-right (42%) | image visual-left (58%)
+            Mobile: 01 → title → desc → image
+            ══════════════════════════════════════════════ */}
+        <FadeIn>
+          <div className="py-24 md:py-28 border-b border-white/[0.07]">
 
-            {/* Text — visual right (50%) */}
-            <div className="md:w-[50%]">
-              <span
-                className="block text-xs tracking-[0.3em] uppercase font-semibold mb-6"
-                style={{ color: "rgba(26,26,26,0.25)", fontFamily: "var(--font-heebo)" }}
-              >
-                01
-              </span>
-              <h2
-                className="font-black text-[#1A1A1A]"
-                style={{ fontSize: "clamp(1.8rem, 2.8vw, 2.6rem)", fontFamily: "var(--font-heebo)", lineHeight: 1.1 }}
-              >
+            {/* Mobile */}
+            <div className="md:hidden mb-8">
+              <span className="block text-[11px] tracking-[0.35em] uppercase font-bold mb-4" style={{ color: ACCENT, fontFamily: F }}>01</span>
+              <h2 className="font-black" style={{ fontSize: "clamp(2.2rem, 7vw, 3rem)", color: TEXT, fontFamily: F, lineHeight: 1.1 }}>
                 פוסט לעמותת &quot;קול החתולים&quot;
               </h2>
-              <p
-                className="mt-5 text-base leading-relaxed"
-                style={{ color: "rgba(26,26,26,0.55)", fontFamily: "var(--font-heebo)", maxWidth: "36ch" }}
-              >
+              <p className="mt-4 text-lg leading-[1.75]" style={{ color: MUTED, fontFamily: F }}>
                 פוסט שמעודד לסרס ולעקר חתולים עד גיל חמישה חודשים — כדי &quot;להאריך להם את התוקף&quot;.
               </p>
             </div>
+            <div className={`md:hidden ${styles.clickable}`}>
+              <ClickableImage
+                src="/images/social/cat-voice-cover.jpg"
+                alt="יש להם מה להגיד – קול החתולים"
+                width={900}
+                height={1200}
+                sizes="(max-width: 768px) 100vw, 576px"
+                className="w-full h-auto object-contain max-h-[80vh]"
+              />
+            </div>
 
-            {/* Image — visual left (50%), constrained height to preserve natural aspect ratio */}
-            <div className="md:w-[50%] flex justify-center">
-              <div className="w-full max-w-sm">
-                <ClickableImage
-                  src="/images/social/cat-voice-cover.jpg"
-                  alt="יש להם מה להגיד – קול החתולים"
-                  width={900}
-                  height={1200}
-                  sizes="(max-width: 768px) 100vw, 400px"
-                  className="w-full h-auto object-contain max-h-[72vh]"
-                />
+            {/* Desktop RTL — text first (visual right), image second (visual left) */}
+            <div className="hidden md:flex md:flex-row md:gap-16 md:items-center">
+              <div className="md:w-[42%] md:pe-4">
+                <span className="block text-[11px] tracking-[0.35em] uppercase font-bold mb-6" style={{ color: ACCENT, fontFamily: F }}>01</span>
+                <h2 className="font-black" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: TEXT, fontFamily: F, lineHeight: 1.08 }}>
+                  פוסט לעמותת &quot;קול החתולים&quot;
+                </h2>
+                <p className="mt-6 text-lg leading-[1.8]" style={{ color: MUTED, fontFamily: F, maxWidth: "26ch" }}>
+                  פוסט שמעודד לסרס ולעקר חתולים עד גיל חמישה חודשים — כדי &quot;להאריך להם את התוקף&quot;.
+                </p>
+              </div>
+              <div className={`md:w-[58%] flex justify-center ${styles.clickable}`}>
+                <div className="w-full max-w-sm">
+                  <ClickableImage
+                    src="/images/social/cat-voice-cover.jpg"
+                    alt="יש להם מה להגיד – קול החתולים"
+                    width={900}
+                    height={1200}
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    className="w-full h-auto object-contain max-h-[72vh]"
+                  />
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </FadeIn>
+        </FadeIn>
 
-      {/* ══════════════════════════════════════════════
-          PROJECT 2 — לפעמים גם AI מפספס
-          Title + desc above, wide linear carousel below
-          ══════════════════════════════════════════════ */}
-      <FadeIn>
-        <div className="py-20">
+        {/* ══════════════════════════════════════════════
+            PROJECT 2 — לפעמים גם AI מפספס
+            Linear carousel (8 slides) — header above, carousel full width below
+            ══════════════════════════════════════════════ */}
+        <FadeIn>
+          <div className="py-24 md:py-28">
 
-          {/* Header — full width, generous spacing */}
-          <div className="mb-12 md:mb-14">
-            <span
-              className="block text-xs tracking-[0.3em] uppercase font-semibold mb-5"
-              style={{ color: "rgba(26,26,26,0.25)", fontFamily: "var(--font-heebo)" }}
-            >
-              02
-            </span>
-            <h2
-              className="font-black text-[#1A1A1A]"
-              style={{ fontSize: "clamp(1.8rem, 3.2vw, 2.8rem)", fontFamily: "var(--font-heebo)", lineHeight: 1.1 }}
-            >
-              לפעמים גם AI מפספס
-            </h2>
-            <p
-              className="mt-4 text-base leading-relaxed"
-              style={{
-                color: "rgba(26,26,26,0.55)",
-                fontFamily: "var(--font-heebo)",
-                maxWidth: "52ch",
-              }}
-            >
-              קרוסלת סושיאל שממחישה בהומור שגם בינה מלאכותית לא תמיד מבינה למה באמת התכוונו.
-            </p>
+            <div className="mb-12 md:mb-14">
+              <span className="block text-[11px] tracking-[0.35em] uppercase font-bold mb-5" style={{ color: ACCENT, fontFamily: F }}>02</span>
+              <h2 className="font-black" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: TEXT, fontFamily: F, lineHeight: 1.08 }}>
+                לפעמים גם AI מפספס
+              </h2>
+              <p className="mt-5 text-lg leading-[1.8]" style={{ color: MUTED, fontFamily: F, maxWidth: "44ch" }}>
+                קרוסלת סושיאל שממחישה בהומור שגם בינה מלאכותית לא תמיד מבינה למה באמת התכוונו.
+              </p>
+            </div>
+
+            <div className={`w-full md:w-[92%] ${styles.carousel}`}>
+              <Carousel linear images={aiImages} />
+            </div>
+
           </div>
+        </FadeIn>
 
-          {/* Linear carousel — wide, dominant */}
-          <div className="w-full md:w-[92%]">
-            <Carousel
-              linear
-              images={aiImages}
-            />
-          </div>
-
+        {/* ── BACK ── */}
+        <div className="border-t border-white/[0.07] pt-10">
+          <Link
+            href="/works"
+            className="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200"
+            style={{ color: MUTED, fontFamily: F }}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="transition-transform duration-200 group-hover:translate-x-[-2px]">
+              <path d="M10 3l-5 5 5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            חזרה לעבודות
+          </Link>
         </div>
-      </FadeIn>
 
-      {/* ── BACK ── */}
-      <div className="mt-8">
-        <BackButton href="/works" label="חזרה לעבודות" />
       </div>
-
     </div>
   );
 }
